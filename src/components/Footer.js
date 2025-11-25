@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Linkedin, Twitter, Github, Mail, ArrowRight } from 'lucide-react';
@@ -64,7 +66,7 @@ const Footer = () => {
                     >
                         <div className="logo">SourceSmart AI</div>
                         <p className="footer-tagline">
-                            Transform your procurement with AI-powered intelligence and automation.
+                            Transform your procurement with intelligent automation and real-time market intelligence.
                         </p>
                         <div className="footer-social">
                             {socialLinks.map((social, index) => {

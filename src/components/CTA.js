@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
@@ -56,11 +58,11 @@ const CTA = () => {
                 >
                     <h2 className="text-5xl md:text-7xl font-extrabold mb-6 tracking-tighter leading-tight">
                         <span className="bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-gray-400 drop-shadow-sm">
-                            Ready to transform your procurement?
+                            Start Saving 15-30% on Procurement Costs
                         </span>
                     </h2>
                     <p className="cta-description">
-                        Join 500+ companies using SourceSmart to streamline operations and cut costs.
+                        Join 500+ companies achieving 300% ROI in the first year. Automate 80% of procurement workflows and reduce sourcing cycles by 70%—start your free trial today.
                     </p>
                     <form className="cta-form flex gap-4 max-w-lg mx-auto mb-4" onSubmit={handleSubmit}>
                         <motion.input

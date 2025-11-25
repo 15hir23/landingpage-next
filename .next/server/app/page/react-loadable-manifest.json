@@ -1,0 +1,51 @@
+{
+  "43682": {
+    "id": 43682,
+    "files": [
+      "static/chunks/ef77b92d039df9c3.js",
+      "static/chunks/ef1eea6c13142973.js",
+      "static/chunks/8455686a2a91f8ee.css"
+    ]
+  },
+  "52437": {
+    "id": 52437,
+    "files": [
+      "static/chunks/c7cc73fa620200e8.js",
+      "static/chunks/3b5c86f11e948792.js",
+      "static/chunks/6a4341fea2168b41.css"
+    ]
+  },
+  "51733": {
+    "id": 51733,
+    "files": [
+      "static/chunks/2cc93babf307b76c.js",
+      "static/chunks/3b5c86f11e948792.js",
+      "static/chunks/09bbea95196faa5f.css"
+    ]
+  },
+  "21085": {
+    "id": 21085,
+    "files": [
+      "static/chunks/2d75f605f0703f84.js",
+      "static/chunks/3b5c86f11e948792.js",
+      "static/chunks/1fdc345af286b2cb.css"
+    ]
+  },
+  "11202": {
+    "id": 11202,
+    "files": [
+      "static/chunks/d10c118db6c69411.js",
+      "static/chunks/3b5c86f11e948792.js",
+      "static/chunks/b913dfa4262248be.js",
+      "static/chunks/9c10ff70735decf1.css"
+    ]
+  },
+  "70010": {
+    "id": 70010,
+    "files": [
+      "static/chunks/203b95ca43b8605e.js",
+      "static/chunks/ef1eea6c13142973.js",
+      "static/chunks/93321bc65f2fd9a8.css"
+    ]
+  }
+}

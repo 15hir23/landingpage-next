@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
@@ -21,7 +23,7 @@ const Platform = () => {
 
     const features = [
         'Real-time market data',
-        'AI-powered insights',
+        'Intelligent insights',
         'Automated workflows',
         'Enterprise security'
     ];
@@ -29,23 +31,25 @@ const Platform = () => {
     const demos = useMemo(() => [
         {
             title: 'Supplier Discovery',
-            query: 'findSupplier({ material: "Steel Grade 304", location: "Asia" })',
+            query: 'findSupplier({ material: "Steel Grade 304", quantity: "500 tons", location: "Asia", certs: ["ISO 9001"] })',
             result: {
                 count: 247,
                 suppliers: [
-                    { name: 'TechSteel Asia', rating: 4.9, verified: true },
-                    { name: 'Global Metals Co', rating: 4.8, verified: true },
-                    { name: 'Pacific Steel', rating: 4.7, verified: true }
+                    { name: 'TechSteel Asia', rating: 4.9, verified: true, capacity: '2,000 tons/mo', leadTime: '6-8 weeks', price: '$820/ton FOB' },
+                    { name: 'Global Metals Co', rating: 4.8, verified: true, capacity: '1,500 tons/mo', leadTime: '8-10 weeks', price: '$835/ton FOB' },
+                    { name: 'Pacific Steel', rating: 4.7, verified: true, capacity: '800 tons/mo', leadTime: '10-12 weeks', price: '$845/ton FOB' }
                 ],
                 time: '0.8s'
             }
         },
         {
             title: 'Price Analysis',
-            query: 'analyzePrice({ commodity: "Copper", timeframe: "30d" })',
+            query: 'analyzePrice({ commodity: "Copper Wire 12 AWG", quantity: "10 tons", timeframe: "30d" })',
             result: {
                 count: 156,
                 trend: '+5.2%',
+                currentPrice: '$9,450/ton',
+                avgPrice: '$8,980/ton',
                 suppliers: [
                     { name: 'Best Price Found', price: '$8,450/ton', savings: '12%' },
                     { name: 'Market Average', price: '$9,200/ton', savings: '0%' }
@@ -113,7 +117,7 @@ const Platform = () => {
                             </span>
                         </h2>
                         <p className="section-description">
-                            Experience the power of AI-driven procurement with our intuitive platform designed for speed and efficiency.
+                            Experience intelligent procurement automation with our intuitive platform designed for speed and efficiency.
                         </p>
                         <div className="platform-features">
                             {features.map((feature, index) => (
@@ -144,7 +148,7 @@ const Platform = () => {
                                         <Zap size={20} />
                                         <span>Live Demo</span>
                                     </div>
-                                    <motion.div
+                        <motion.div
                                         className="mobile-status-dot"
                                         animate={{ opacity: [1, 0.5, 1] }}
                                         transition={{ duration: 2, repeat: Infinity }}
@@ -206,7 +210,7 @@ const Platform = () => {
 
                                         <div className="mobile-result-cards">
                                             {currentDemo.result.suppliers.map((item, index) => (
-                                                <motion.div
+                                <motion.div
                                                     key={index}
                                                     className="mobile-result-card"
                                                     initial={{ opacity: 0, y: 10 }}

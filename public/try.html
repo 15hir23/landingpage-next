@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="intro-active">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SourceSmart AI - AI-Powered Procurement & Supply Chain</title>
+  <title>SourceSmart AI - Intelligent Procurement & Supply Chain Platform</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script type="module">
     import { createIcons, Search, Mic, ArrowUp, Zap, MessageSquare, Image, Plus, Menu } from 'https://unpkg.com/lucide@latest/dist/umd/lucide.js';
@@ -83,12 +83,28 @@
       width: 100% !important;
       touch-action: none !important;
       -webkit-overflow-scrolling: none !important;
+      overscroll-behavior: none !important;
     }
 
     html.intro-active {
       position: fixed;
       width: 100%;
       height: 100%;
+    }
+
+    /* Initial state - prevent scroll until intro is ready */
+    html:not(.intro-complete),
+    body:not(.intro-complete) {
+      overflow: hidden;
+      height: 100vh;
+    }
+    
+    /* After intro completes, allow normal scrolling */
+    html.intro-complete,
+    body.intro-complete {
+      overflow: auto;
+      height: auto;
+      min-height: 100vh;
     }
 
     /* Fixed viewport window for slides */
@@ -430,10 +446,220 @@
         display: none;
       }
     }
+
+    /* Comprehensive Responsive Styles */
+    /* Large tablets and small desktops (1024px) */
+    @media (max-width: 1024px) {
+      .intro-viewport {
+        max-width: 90%;
+        height: clamp(300px, 40vh, 400px);
+      }
+
+      .intro-content {
+        padding: clamp(1.5rem, 3vw, 2rem);
+        max-width: 95%;
+      }
+
+      .intro-content h1,
+      .intro-content h2 {
+        font-size: clamp(2.5rem, 7vw, 4rem) !important;
+      }
+
+      .intro-content p {
+        font-size: clamp(1rem, 2.2vw, 1.5rem) !important;
+      }
+
+      header {
+        padding: clamp(0.75rem, 2vw, 1rem) clamp(1rem, 3vw, 2rem) !important;
+      }
+
+      .main-content {
+        padding: clamp(1rem, 3vw, 2rem) !important;
+      }
+    }
+
+    /* Tablets and mobile landscape (768px) */
+    @media (max-width: 768px) {
+      .intro-viewport {
+        max-width: 95%;
+        height: clamp(250px, 35vh, 350px);
+      }
+
+      .intro-content {
+        padding: clamp(1rem, 4vw, 1.5rem);
+        max-width: 100%;
+      }
+
+      .intro-content h1,
+      .intro-content h2 {
+        font-size: clamp(2rem, 9vw, 3rem) !important;
+        line-height: 1.2 !important;
+        margin-bottom: clamp(0.75rem, 2vw, 1rem) !important;
+      }
+
+      .intro-content p {
+        font-size: clamp(0.9375rem, 3vw, 1.25rem) !important;
+        line-height: 1.6 !important;
+      }
+
+      #skip-intro {
+        top: clamp(0.75rem, 2vw, 1rem) !important;
+        right: clamp(0.75rem, 2vw, 1rem) !important;
+        padding: clamp(0.5rem, 1.5vw, 0.75rem) clamp(1rem, 3vw, 1.5rem) !important;
+        font-size: clamp(0.75rem, 2vw, 0.875rem) !important;
+      }
+
+      header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: clamp(0.75rem, 2vw, 1rem) clamp(0.75rem, 3vw, 1.5rem) !important;
+      }
+
+      header nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: clamp(0.5rem, 1.5vw, 0.75rem);
+      }
+
+      header nav a {
+        font-size: clamp(0.8125rem, 2vw, 0.875rem) !important;
+        padding: clamp(0.375rem, 1vw, 0.5rem) clamp(0.625rem, 1.5vw, 0.75rem) !important;
+      }
+
+      .main-content {
+        padding: clamp(0.75rem, 2vw, 1rem) !important;
+      }
+
+      .chat-container {
+        max-width: 100%;
+        padding: clamp(0.75rem, 2vw, 1rem) !important;
+      }
+
+      .start-trial-btn {
+        padding: clamp(0.75rem, 2vw, 0.875rem) clamp(1.25rem, 3vw, 1.5rem) !important;
+        font-size: clamp(0.8125rem, 2vw, 0.9375rem) !important;
+      }
+    }
+
+    /* Small phones (640px) */
+    @media (max-width: 640px) {
+      .intro-viewport {
+        height: clamp(200px, 30vh, 300px);
+      }
+
+      .intro-content {
+        padding: clamp(0.875rem, 3vw, 1.25rem);
+      }
+
+      .intro-content h1,
+      .intro-content h2 {
+        font-size: clamp(1.75rem, 8vw, 2.5rem) !important;
+      }
+
+      .intro-content p {
+        font-size: clamp(0.875rem, 2.5vw, 1.125rem) !important;
+      }
+
+      header {
+        padding: 0.75rem 1rem !important;
+      }
+
+      header nav {
+        gap: 0.5rem;
+      }
+
+      header nav a {
+        font-size: 0.75rem !important;
+        padding: 0.375rem 0.5rem !important;
+      }
+    }
+
+    /* Extra small phones (480px) */
+    @media (max-width: 480px) {
+      .intro-viewport {
+        height: clamp(180px, 28vh, 250px);
+      }
+
+      .intro-content {
+        padding: 0.75rem 1rem;
+      }
+
+      .intro-content h1,
+      .intro-content h2 {
+        font-size: clamp(1.5rem, 7vw, 2rem) !important;
+        margin-bottom: 0.5rem !important;
+      }
+
+      .intro-content p {
+        font-size: clamp(0.8125rem, 2vw, 0.9375rem) !important;
+      }
+
+      #skip-intro {
+        top: 0.5rem !important;
+        right: 0.5rem !important;
+        padding: 0.5rem 1rem !important;
+        font-size: 0.75rem !important;
+      }
+
+      header {
+        padding: 0.5rem 0.75rem !important;
+      }
+
+      header nav {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .main-content {
+        padding: 0.5rem !important;
+      }
+    }
+
+    /* Large desktops (1440px+) */
+    @media (min-width: 1440px) {
+      .intro-viewport {
+        max-width: 1200px;
+        height: 500px;
+      }
+
+      .intro-content {
+        max-width: 1000px;
+        padding: 3rem;
+      }
+
+      .intro-content h1,
+      .intro-content h2 {
+        font-size: clamp(4rem, 5vw, 5rem) !important;
+      }
+
+      .intro-content p {
+        font-size: clamp(1.5rem, 1.8vw, 1.75rem) !important;
+      }
+    }
+
+    /* Ensure all images and containers are responsive */
+    img, video, iframe {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Prevent horizontal scroll on all devices */
+    * {
+      max-width: 100%;
+    }
+
+    /* Touch-friendly tap targets on mobile */
+    @media (max-width: 768px) {
+      button, a, [role="button"] {
+        min-height: 44px;
+        min-width: 44px;
+      }
+    }
   </style>
 </head>
 
-<body class="bg-black text-white font-sans antialiased overflow-x-hidden">
+<body class="bg-black text-white font-sans antialiased overflow-x-hidden intro-active">
 
   <canvas id="three-canvas"></canvas>
 
@@ -459,50 +685,47 @@
         </div>
       </div>
 
-      <!-- Slide 2: Value Prop 1 -->
+      <!-- Slide 2: Value Prop 1 - Automation -->
       <div class="intro-slide" data-slide="1">
         <div class="intro-content">
           <h2 class="text-6xl md:text-7xl font-extrabold mb-6 tracking-tight fade-in leading-tight">
             <span
               class="bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-gray-400 drop-shadow-sm">
-              Intelligent Procurement
+              Automate 80% of Procurement
             </span>
           </h2>
           <p class="text-xl md:text-2xl text-gray-300 leading-relaxed fade-in" style="animation-delay: 0.2s;">
-            Harness the power of AI to streamline supplier discovery, automate RFQ management, and make data-driven
-            decisions that transform your supply chain.
+            Intelligent workflows automate spend classification, RFQ generation, supplier matching, and approval routing—reducing manual work by 70% and cutting sourcing cycles from weeks to days.
           </p>
         </div>
       </div>
 
-      <!-- Slide 3: Value Prop 2 -->
+      <!-- Slide 3: Value Prop 2 - Cost Savings -->
       <div class="intro-slide" data-slide="2">
         <div class="intro-content">
           <h2 class="text-6xl md:text-7xl font-extrabold mb-6 tracking-tight fade-in leading-tight">
             <span
               class="bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-gray-400 drop-shadow-sm">
-              Reduce Costs, Maximize Value
+              Reduce Costs by 15-30%
             </span>
           </h2>
           <p class="text-xl md:text-2xl text-gray-300 leading-relaxed fade-in" style="animation-delay: 0.2s;">
-            Our advanced analytics engine identifies cost-saving opportunities, optimizes supplier relationships, and
-            delivers actionable insights in real-time.
+            Real-time market intelligence, automated price benchmarking, and AI negotiation insights help companies save millions annually. Average ROI: 300% in the first year.
           </p>
         </div>
       </div>
 
-      <!-- Slide 4: Value Prop 3 -->
+      <!-- Slide 4: Value Prop 3 - Risk & Intelligence -->
       <div class="intro-slide" data-slide="3">
         <div class="intro-content">
           <h2 class="text-6xl md:text-7xl font-extrabold mb-6 tracking-tight fade-in leading-tight">
             <span
               class="bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-gray-400 drop-shadow-sm">
-              Your Supply Chain, Reimagined
+              Predict Risks 30 Days Early
             </span>
           </h2>
           <p class="text-xl md:text-2xl text-gray-300 leading-relaxed fade-in" style="animation-delay: 0.2s;">
-            From procurement to delivery, SourceSmart AI provides end-to-end visibility and control, empowering you to
-            build a resilient, efficient supply chain.
+            Machine learning monitors 500K+ suppliers, commodity markets, and geopolitical events—alerting teams to supply disruptions, price spikes, and compliance risks before they impact operations.
           </p>
         </div>
       </div>
@@ -578,7 +801,7 @@
             </div>
             <div class="description-slide justify-start text-left">
               <p class="text-lg text-gray-400">
-                Transform your procurement process with AI-driven insights. Automate repetitive tasks, identify risks
+                Transform your procurement process with intelligent automation. Automate repetitive tasks, identify risks
                 early,
                 and negotiate better deals with real-time market data at your fingertips.
               </p>
@@ -704,23 +927,43 @@
     const body = document.body;
     const html = document.documentElement;
 
-    // Prevent scrolling when intro is active
+    // Prevent scrolling when intro is active - apply immediately
     body.classList.add('intro-active');
     html.classList.add('intro-active');
+    
+    // Lock scroll position immediately
+    const scrollY = window.scrollY;
+    body.style.top = `-${scrollY}px`;
+    body.style.position = 'fixed';
+    body.style.width = '100%';
 
     // Prevent scroll events during intro
     function preventScroll(e) {
       if (body.classList.contains('intro-active')) {
         e.preventDefault();
         e.stopPropagation();
+        e.stopImmediatePropagation();
         return false;
       }
     }
 
-    // Add event listeners to prevent scrolling
-    window.addEventListener('wheel', preventScroll, { passive: false });
-    window.addEventListener('touchmove', preventScroll, { passive: false });
-    window.addEventListener('scroll', preventScroll, { passive: false });
+    // Prevent all scroll-related events
+    const scrollEvents = ['wheel', 'touchmove', 'scroll', 'keydown'];
+    scrollEvents.forEach(eventType => {
+      window.addEventListener(eventType, function(e) {
+        if (eventType === 'keydown') {
+          // Prevent arrow keys, space, page up/down
+          if (['ArrowUp', 'ArrowDown', 'Space', 'PageUp', 'PageDown'].includes(e.key)) {
+            if (body.classList.contains('intro-active')) {
+              e.preventDefault();
+              return false;
+            }
+          }
+        } else {
+          preventScroll(e);
+        }
+      }, { passive: false, capture: true });
+    });
 
     // Declare slideInterval in outer scope
     let slideInterval;
@@ -732,12 +975,17 @@
       }
       introContainer.classList.add('hidden');
       mainContent.classList.add('show');
+      
+      // Restore scroll
       body.classList.remove('intro-active');
       html.classList.remove('intro-active');
-      // Remove scroll prevention
-      window.removeEventListener('wheel', preventScroll);
-      window.removeEventListener('touchmove', preventScroll);
-      window.removeEventListener('scroll', preventScroll);
+      body.classList.add('intro-complete');
+      html.classList.add('intro-complete');
+      body.style.position = '';
+      body.style.top = '';
+      body.style.width = '';
+      window.scrollTo(0, scrollY);
+      
       startFeatureAnimation(); // Start immediately
     }
 
@@ -761,12 +1009,17 @@
         setTimeout(() => {
           introContainer.classList.add('hidden');
           mainContent.classList.add('show');
+          
+          // Restore scroll
           body.classList.remove('intro-active');
           html.classList.remove('intro-active');
-          // Remove scroll prevention
-          window.removeEventListener('wheel', preventScroll);
-          window.removeEventListener('touchmove', preventScroll);
-          window.removeEventListener('scroll', preventScroll);
+          body.classList.add('intro-complete');
+          html.classList.add('intro-complete');
+          body.style.position = '';
+          body.style.top = '';
+          body.style.width = '';
+          window.scrollTo(0, scrollY);
+          
           startFeatureAnimation(); // Start when intro finishes
         }, 1000);
       }
@@ -801,7 +1054,7 @@
     const features = [
       {
         icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>',
-        title: 'AI-Powered Supplier Discovery',
+        title: 'Intelligent Supplier Discovery',
         description: 'Find the perfect suppliers with intelligent matching algorithms'
       },
       {
@@ -955,13 +1208,13 @@
     // Torus Knot from what.html (exact same specifications)
     const geometry = new THREE.TorusKnotGeometry(1.5, 0.4, 100, 16);
     const material = new THREE.MeshPhongMaterial({
-      color: 0x2a2a2a,       // darker base
-      emissive: 0x111111,    // low glow
-      specular: 0x444444,    // toned-down highlights
+      color: 0x555555,       // brighter base
+      emissive: 0x666666,    // more glow
+      specular: 0x999999,    // brighter highlights
       shininess: 40,         // softer reflections
       wireframe: true,
       transparent: true,
-      opacity: 0.35          // a bit more transparent
+      opacity: 1           // more visible
     });
     const torusKnot = new THREE.Mesh(geometry, material);
     torusKnot.renderOrder = 1; // Render last (on top of everything)

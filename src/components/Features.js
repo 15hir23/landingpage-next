@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
@@ -95,22 +97,22 @@ const Features = () => {
     const features = useMemo(() => [
         {
             icon: '📊',
-            title: 'Interactive Data Visualization',
-            description: 'Dynamic, zoomable charts with hover insights & multi-commodity comparison.',
+            title: 'Real-Time Commodity Pricing',
+            description: 'Live market data for steel, copper, aluminum, and plastics with 30-day price trends and supplier quotes.',
             feature: 'market',
             demo: {
                 type: 'chart',
                 data: [
-                    { name: 'Steel', price: 857.88, change: -0.3, trend: 'down' },
-                    { name: 'Copper', price: 427.58, change: 1.7, trend: 'up' },
-                    { name: 'Aluminum', price: 295.05, change: 0.9, trend: 'up' },
-                    { name: 'Plastic', price: 142.30, change: 2.1, trend: 'up' }
+                    { name: 'Steel Grade 304', price: 857.88, change: -0.3, trend: 'down', unit: 'per ton', supplier: 'Midwest Steel Co.' },
+                    { name: 'Copper Wire', price: 427.58, change: 1.7, trend: 'up', unit: 'per ton', supplier: 'Global Metals' },
+                    { name: 'Aluminum Sheet', price: 295.05, change: 0.9, trend: 'up', unit: 'per ton', supplier: 'Pacific Aluminum' },
+                    { name: 'ABS Plastic', price: 142.30, change: 2.1, trend: 'up', unit: 'per kg', supplier: 'Polymer Solutions' }
                 ]
             }
         },
         {
             icon: '🔍',
-            title: 'AI-Powered Smart Search',
+            title: 'Intelligent Smart Search',
             description: 'Natural language search with price benchmarking & negotiation insights.',
             feature: 'search',
             demo: {
@@ -131,15 +133,15 @@ const Features = () => {
                     },
                     {
                         id: 'pricing',
-                        text: 'What is the current market price for copper per ton?',
+                        text: 'What is the current market price for copper wire, 12 AWG, minimum order 10 tons?',
                         results: [
-                            { name: 'Copper Market Data', match: 100, location: 'LME Futures', rating: 5.0, price: '$9,450/ton' },
-                            { name: 'Spot Price Analysis', match: 95, location: 'COMEX', rating: 4.9, price: '$9,425/ton' },
-                            { name: 'Regional Pricing', match: 92, location: 'Midwest', rating: 4.7, price: '$9,500/ton' }
+                            { name: 'LME Copper Futures', match: 100, location: 'London Metal Exchange', rating: 5.0, price: '$9,450/ton', basis: 'Spot' },
+                            { name: 'COMEX Spot Price', match: 95, location: 'NYMEX', rating: 4.9, price: '$9,425/ton', basis: '30-day avg' },
+                            { name: 'Midwest Supplier Quotes', match: 92, location: 'Regional', rating: 4.7, price: '$9,500-9,650/ton', basis: 'FOB Chicago' }
                         ],
                         negotiation: [
-                            { text: 'Current price is 3% above 30-day average', confidence: 94 },
-                            { text: 'Consider waiting 2-3 weeks for better pricing', confidence: 78 }
+                            { text: 'Current price 3% above 30-day average - consider negotiating 2-3% discount', confidence: 94 },
+                            { text: 'Price trend suggests 2-3 week wait could yield 4-6% savings', confidence: 78 }
                         ]
                     },
                     {
@@ -1701,7 +1703,7 @@ const Features = () => {
                         <div className="demo-workflow-header">
                             <div className="demo-header-left">
                                 <h3 className="demo-title">Smart RFQ Templates</h3>
-                                <span className="demo-subtitle">AI-powered template library</span>
+                                <span className="demo-subtitle">Intelligent template library</span>
                             </div>
                             <div className="demo-header-right">
                                 <span className="demo-badge ai">AI</span>
@@ -2048,7 +2050,7 @@ const Features = () => {
                         <div className="demo-risk-header">
                             <div className="demo-header-left">
                                 <h3 className="demo-title">Risk Intelligence</h3>
-                                <span className="demo-subtitle">AI-powered risk monitoring</span>
+                                <span className="demo-subtitle">Intelligent risk monitoring</span>
                             </div>
                             <div className="demo-header-right">
                                 <span className="demo-badge ai">AI</span>
@@ -2656,10 +2658,10 @@ const Features = () => {
                             </motion.div>
                             <h2 className="text-3xl md:text-7xl font-extrabold mb-6 tracking-tighter leading-tight">
                                 <span className="bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-gray-400 drop-shadow-sm">
-                                    Everything you need to optimize procurement
+                                    Intelligent Automation That Delivers ROI
                                 </span>
                             </h2>
-                            <p className="section-description">Powerful tools designed for modern procurement teams</p>
+                            <p className="section-description">Automate supplier discovery, RFQ management, and spend analysis—reducing procurement costs by 15-30% and cutting sourcing cycles by 70%</p>
                         </motion.div>
                     )}
                 </AnimatePresence>

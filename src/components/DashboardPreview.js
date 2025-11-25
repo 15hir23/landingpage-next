@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import './DashboardPreview.css';
@@ -6,17 +8,22 @@ const DashboardPreview = () => {
     const datasets = useMemo(() => [
         {
             id: 'metals',
-            shortLabel: 'Metals',
-            title: 'Market Overview',
-            subtitle: 'Industrial Metals · North America',
-            statusLabel: 'Live',
+            shortLabel: 'Steel Procurement',
+            title: 'Active RFQ: Steel Grade 304',
+            subtitle: 'Manufacturing · 500 tons · Q2 2025',
+            statusLabel: '3 Suppliers Responded',
             chartStyle: 'area',
             cards: {
-                rfqs: { value: '47', trend: '+12% vs last week', tone: 'positive' },
-                suppliers: { value: '1,247', trend: 'Verified', tone: 'neutral' },
-                savings: { value: '$847K', trend: '+28% YoY', tone: 'positive' },
-                users: { value: '3,482', trend: 'In Platform', tone: 'neutral' }
+                rfqs: { value: '12', trend: 'Active RFQs', tone: 'positive' },
+                suppliers: { value: '247', trend: 'Pre-qualified', tone: 'neutral' },
+                savings: { value: '$2.4M', trend: 'Annual savings', tone: 'positive' },
+                users: { value: '8', trend: 'Team members', tone: 'neutral' }
             },
+            suppliers: [
+                { name: 'Midwest Steel Co.', price: '$820/ton', leadTime: '6-8 weeks', delivery: '97%', certs: 'ISO 9001, AS9100', status: 'Best Value' },
+                { name: 'Great Lakes Metals', price: '$835/ton', leadTime: '8-10 weeks', delivery: '96%', certs: 'ISO 9001', status: 'Recommended' },
+                { name: 'Heartland Steel', price: '$845/ton', leadTime: '10-12 weeks', delivery: '95%', certs: 'ISO 9001', status: 'Available' }
+            ],
             chartData: [
                 { label: 'Jan', value: 58 },
                 { label: 'Feb', value: 64 },
@@ -28,22 +35,27 @@ const DashboardPreview = () => {
                 { label: 'Aug', value: 92 }
             ],
             legend: [
-                { label: 'Spot Index', color: 'linear-gradient(90deg, #3b82f6, #a855f7)' }
+                { label: 'Price per Ton (USD)', color: 'linear-gradient(90deg, #3b82f6, #a855f7)' }
             ]
         },
         {
             id: 'electronics',
-            shortLabel: 'Electronics',
-            title: 'Market Overview',
-            subtitle: 'Semiconductors · APAC Suppliers',
-            statusLabel: 'Syncing',
+            shortLabel: 'Component Sourcing',
+            title: 'RFQ: Microcontrollers & PCBs',
+            subtitle: 'Electronics Manufacturing · 50K units · Lead time: 8-12 weeks',
+            statusLabel: '5 Quotes Received',
             chartStyle: 'dual-line',
             cards: {
-                rfqs: { value: '62', trend: '+4 just today', tone: 'positive' },
-                suppliers: { value: '982', trend: 'Onboarded', tone: 'neutral' },
-                savings: { value: '$612K', trend: '+9% QoQ', tone: 'positive' },
-                users: { value: '4,108', trend: 'Ops + Finance', tone: 'neutral' }
+                rfqs: { value: '8', trend: 'In progress', tone: 'positive' },
+                suppliers: { value: '156', trend: 'ISO certified', tone: 'neutral' },
+                savings: { value: '$1.8M', trend: 'Cost avoided', tone: 'positive' },
+                users: { value: '12', trend: 'Engineering + Procurement', tone: 'neutral' }
             },
+            suppliers: [
+                { name: 'TechSteel Asia', price: '$820/unit', leadTime: '6-8 weeks', delivery: '98%', certs: 'ISO 9001, RoHS', status: 'Best Value' },
+                { name: 'Global Metals Co', price: '$835/unit', leadTime: '8-10 weeks', delivery: '96%', certs: 'ISO 9001', status: 'Recommended' },
+                { name: 'Pacific Steel', price: '$845/unit', leadTime: '10-12 weeks', delivery: '95%', certs: 'ISO 9001', status: 'Available' }
+            ],
             chartData: [
                 { label: 'Jan', value: 42 },
                 { label: 'Feb', value: 55 },
@@ -65,16 +77,16 @@ const DashboardPreview = () => {
                 { label: 'Aug', value: 88 }
             ],
             legend: [
-                { label: 'Booking Demand', color: '#60a5fa' },
-                { label: 'Supplier Capacity', color: '#facc15' }
+                { label: 'Unit Cost Trend', color: '#60a5fa' },
+                { label: 'Market Benchmark', color: '#facc15' }
             ]
         },
         {
             id: 'logistics',
-            shortLabel: 'Logistics',
-            title: 'Market Overview',
-            subtitle: 'Global Freight · Multi-modal',
-            statusLabel: 'Tracking',
+            shortLabel: 'Supply Chain',
+            title: 'Contract: Raw Materials Shipping',
+            subtitle: 'Logistics · 20 containers/month · Shanghai to Chicago',
+            statusLabel: 'On Track',
             chartStyle: 'wave',
             chartTheme: {
                 line: '#34d399',
@@ -82,11 +94,16 @@ const DashboardPreview = () => {
                 crest: '#6ee7b7'
             },
             cards: {
-                rfqs: { value: '35', trend: 'Quiet morning', tone: 'neutral' },
-                suppliers: { value: '712', trend: 'Preferred lanes', tone: 'neutral' },
-                savings: { value: '$1.02M', trend: '+14% vs target', tone: 'positive' },
-                users: { value: '2,214', trend: 'Ops teams', tone: 'neutral' }
+                rfqs: { value: '6', trend: 'Active contracts', tone: 'neutral' },
+                suppliers: { value: '89', trend: 'Carrier network', tone: 'neutral' },
+                savings: { value: '$3.2M', trend: 'Freight optimization', tone: 'positive' },
+                users: { value: '15', trend: 'Supply chain team', tone: 'neutral' }
             },
+            suppliers: [
+                { name: 'Maersk Line', price: '$4,200/container', leadTime: '28 days', delivery: '99%', certs: 'C-TPAT, ISO 28000', status: 'Preferred' },
+                { name: 'COSCO Shipping', price: '$4,150/container', leadTime: '30 days', delivery: '97%', certs: 'C-TPAT', status: 'Best Value' },
+                { name: 'Evergreen Line', price: '$4,350/container', leadTime: '32 days', delivery: '96%', certs: 'C-TPAT', status: 'Available' }
+            ],
             chartData: [
                 { label: 'Jan', value: 63 },
                 { label: 'Feb', value: 59 },
@@ -98,7 +115,7 @@ const DashboardPreview = () => {
                 { label: 'Aug', value: 90 }
             ],
             legend: [
-                { label: 'Lane Cost Index', color: '#34d399' }
+                { label: 'Freight Cost per Container', color: '#34d399' }
             ]
         }
     ], []);
@@ -521,6 +538,42 @@ const DashboardPreview = () => {
                                     {item.label}
                                 </span>
                             ))}
+                        </div>
+                    )}
+                    {dataset.suppliers && (
+                        <div className="supplier-comparison-table" style={{ marginTop: '1.5rem', paddingTop: '1.5rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+                            <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'rgba(255,255,255,0.7)', marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                                Supplier Quotes Comparison
+                            </div>
+                            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr 1.5fr 1fr', gap: '0.5rem', fontSize: '0.6875rem' }}>
+                                <div style={{ fontWeight: 600, color: 'rgba(255,255,255,0.9)', padding: '0.5rem' }}>Supplier</div>
+                                <div style={{ fontWeight: 600, color: 'rgba(255,255,255,0.9)', padding: '0.5rem' }}>Price</div>
+                                <div style={{ fontWeight: 600, color: 'rgba(255,255,255,0.9)', padding: '0.5rem' }}>Lead Time</div>
+                                <div style={{ fontWeight: 600, color: 'rgba(255,255,255,0.9)', padding: '0.5rem' }}>On-Time %</div>
+                                <div style={{ fontWeight: 600, color: 'rgba(255,255,255,0.9)', padding: '0.5rem' }}>Certifications</div>
+                                <div style={{ fontWeight: 600, color: 'rgba(255,255,255,0.9)', padding: '0.5rem' }}>Status</div>
+                                {dataset.suppliers.map((supplier, idx) => (
+                                    <React.Fragment key={idx}>
+                                        <div style={{ padding: '0.5rem', color: 'rgba(255,255,255,0.8)', borderTop: '1px solid rgba(255,255,255,0.05)' }}>{supplier.name}</div>
+                                        <div style={{ padding: '0.5rem', color: 'rgba(255,255,255,0.8)', borderTop: '1px solid rgba(255,255,255,0.05)' }}>{supplier.price}</div>
+                                        <div style={{ padding: '0.5rem', color: 'rgba(255,255,255,0.8)', borderTop: '1px solid rgba(255,255,255,0.05)' }}>{supplier.leadTime}</div>
+                                        <div style={{ padding: '0.5rem', color: 'rgba(255,255,255,0.8)', borderTop: '1px solid rgba(255,255,255,0.05)' }}>{supplier.delivery}</div>
+                                        <div style={{ padding: '0.5rem', color: 'rgba(255,255,255,0.8)', borderTop: '1px solid rgba(255,255,255,0.05)', fontSize: '0.625rem' }}>{supplier.certs}</div>
+                                        <div style={{ padding: '0.5rem', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+                                            <span style={{ 
+                                                padding: '0.25rem 0.5rem', 
+                                                borderRadius: '4px', 
+                                                fontSize: '0.625rem',
+                                                fontWeight: 600,
+                                                background: supplier.status === 'Best Value' ? 'rgba(34, 197, 94, 0.2)' : supplier.status === 'Recommended' ? 'rgba(59, 130, 246, 0.2)' : 'rgba(255,255,255,0.1)',
+                                                color: supplier.status === 'Best Value' ? '#22c55e' : supplier.status === 'Recommended' ? '#3b82f6' : 'rgba(255,255,255,0.7)'
+                                            }}>
+                                                {supplier.status}
+                                            </span>
+                                        </div>
+                                    </React.Fragment>
+                                ))}
+                            </div>
                         </div>
                     )}
                 </div>

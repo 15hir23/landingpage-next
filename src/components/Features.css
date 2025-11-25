@@ -4048,7 +4048,12 @@
 }
 
 /* Responsive */
+/* Large tablets and small desktops (1024px) */
 @media (max-width: 1024px) {
+    .section-container {
+        padding: 0 clamp(1rem, 4vw, 2rem);
+    }
+    
     .features-layout {
         grid-template-columns: 1fr;
         gap: 3rem;
@@ -4063,27 +4068,59 @@
         max-width: 600px;
         margin: 0 auto;
     }
+    
+    .section-title {
+        font-size: clamp(2rem, 6vw, 3.5rem);
+    }
+    
+    .section-description {
+        font-size: clamp(1rem, 2vw, 1.125rem);
+    }
 }
 
+/* Tablets and mobile landscape (768px) */
 @media (max-width: 768px) {
+    .features {
+        padding: clamp(3rem, 8vh, var(--space-3xl)) 0;
+    }
+    
+    .section-container {
+        padding: 0 clamp(0.75rem, 5vw, 1.5rem);
+    }
+    
+    .section-header {
+        margin-bottom: clamp(2rem, 5vh, 3rem);
+    }
+    
+    .section-title {
+        font-size: clamp(1.75rem, 8vw, 2.5rem);
+        margin-bottom: 0.75rem;
+    }
+    
+    .section-description {
+        font-size: clamp(0.9375rem, 2.5vw, 1rem);
+        max-width: 100%;
+    }
+    
     .features-list {
         gap: 0.75rem;
     }
 
     .feature-card-compact {
-        padding: 0.875rem 1rem;
+        padding: clamp(0.75rem, 2vw, 0.875rem) clamp(0.875rem, 2.5vw, 1rem);
     }
 
     .feature-title-compact {
-        font-size: 0.875rem;
+        font-size: clamp(0.8125rem, 2vw, 0.875rem);
     }
 
     .feature-description-compact {
-        font-size: 0.75rem;
+        font-size: clamp(0.6875rem, 1.8vw, 0.75rem);
     }
 
     .demo-dashboard-grid {
         grid-template-columns: 1fr;
+        gap: clamp(0.75rem, 2vw, 1rem);
     }
 
     .template-content-wrapper {
@@ -4094,10 +4131,12 @@
     .workflow-train {
         flex-wrap: wrap;
         justify-content: center;
+        gap: clamp(0.5rem, 1.5vw, 0.75rem);
     }
 
     .workflow-step-card {
-        min-width: 80px;
+        min-width: clamp(70px, 15vw, 80px);
+        padding: clamp(0.5rem, 1.5vw, 0.75rem);
     }
 
     .step-connector {
@@ -4108,5 +4147,84 @@
         position: static;
         width: 100%;
         margin-top: 1rem;
+    }
+    
+    .laptop-mockup {
+        max-width: 100%;
+        padding: 0 clamp(0.5rem, 3vw, 1rem);
+    }
+}
+
+/* Small phones (640px) */
+@media (max-width: 640px) {
+    .features {
+        padding: clamp(2.5rem, 7vh, 3.5rem) 0;
+    }
+    
+    .section-container {
+        padding: 0 clamp(0.75rem, 4vw, 1rem);
+    }
+    
+    .section-title {
+        font-size: clamp(1.5rem, 7vw, 2rem);
+    }
+    
+    .section-description {
+        font-size: clamp(0.875rem, 2vw, 0.9375rem);
+    }
+    
+    .features-list {
+        gap: 0.625rem;
+    }
+    
+    .feature-card-compact {
+        padding: 0.75rem 0.875rem;
+    }
+}
+
+/* Extra small phones (480px) */
+@media (max-width: 480px) {
+    .features {
+        padding: clamp(2rem, 6vh, 3rem) 0;
+    }
+    
+    .section-container {
+        padding: 0 0.75rem;
+    }
+    
+    .section-title {
+        font-size: clamp(1.25rem, 6vw, 1.75rem);
+    }
+    
+    .section-description {
+        font-size: clamp(0.8125rem, 1.8vw, 0.875rem);
+    }
+    
+    .feature-card-compact {
+        padding: 0.625rem 0.75rem;
+    }
+    
+    .feature-title-compact {
+        font-size: 0.75rem;
+    }
+    
+    .feature-description-compact {
+        font-size: 0.6875rem;
+    }
+}
+
+/* Large desktops (1440px+) */
+@media (min-width: 1440px) {
+    .section-container {
+        max-width: 1600px;
+        padding: 0 clamp(2rem, 5vw, 4rem);
+    }
+    
+    .section-title {
+        font-size: clamp(3.5rem, 5vw, 4.5rem);
+    }
+    
+    .section-description {
+        font-size: clamp(1.125rem, 1.3vw, 1.375rem);
     }
 }

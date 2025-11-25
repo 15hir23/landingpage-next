@@ -51,6 +51,39 @@
     display: none;
 }
 
+/* Prevent body scroll when intro is active */
+html.intro-active,
+body.intro-active {
+    overflow: hidden !important;
+    height: 100vh !important;
+    position: fixed !important;
+    width: 100% !important;
+    touch-action: none !important;
+    -webkit-overflow-scrolling: none !important;
+    overscroll-behavior: none !important;
+}
+
+html.intro-active {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+}
+
+/* Initial state - prevent scroll until intro is ready */
+html:not(.intro-complete),
+body:not(.intro-complete) {
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* After intro completes, allow normal scrolling */
+html.intro-complete,
+body.intro-complete {
+    overflow: auto;
+    height: auto;
+    min-height: 100vh;
+}
+
 /* Fixed viewport window for slides */
 .intro-viewport {
     position: relative;

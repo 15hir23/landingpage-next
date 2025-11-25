@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Search, Mic, ArrowUp, Zap, MessageSquare, Image, Plus, Menu } from 'lucide-react';
@@ -22,7 +24,7 @@ const TryPage = () => {
     const features = [
         {
             icon: <Zap className="text-white" size={16} />,
-            title: 'AI-Powered Supplier Discovery',
+            title: 'Intelligent Supplier Discovery',
             description: 'Find the perfect suppliers with intelligent matching algorithms'
         },
         {
@@ -68,14 +70,14 @@ const TryPage = () => {
         // Torus Knot
         const geometry = new THREE.TorusKnotGeometry(1.5, 0.4, 100, 16);
         const material = new THREE.MeshPhongMaterial({
-            color: 0x2a2a2a,
-            emissive: 0x111111,
-            specular: 0x444444,
-            shininess: 40,
+            color: 0x555555,       // brighter base
+            emissive: 0x111111,    // more glow
+            specular: 0x666666,    // brighter highlights
+            shininess: 40,         // softer reflections
             wireframe: true,
             transparent: true,
-            opacity: 0.35
-        });
+            opacity: 0.5       // more visible
+          });
         const torusKnot = new THREE.Mesh(geometry, material);
         torusKnot.renderOrder = 1;
         scene.add(torusKnot);
@@ -320,6 +322,76 @@ const TryPage = () => {
         };
     }, []);
 
+    // Scroll prevention during intro - apply immediately on mount
+    useEffect(() => {
+        const body = document.body;
+        const html = document.documentElement;
+        
+        // Lock scroll position immediately when component mounts (intro is shown by default)
+        const scrollY = window.scrollY;
+        body.classList.add('intro-active');
+        html.classList.add('intro-active');
+        body.style.top = `-${scrollY}px`;
+        body.style.position = 'fixed';
+        body.style.width = '100%';
+
+        // Prevent scroll events during intro
+        const preventScroll = (e) => {
+            if (body.classList.contains('intro-active')) {
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+                return false;
+            }
+        };
+
+        // Prevent all scroll-related events
+        const scrollEvents = ['wheel', 'touchmove', 'scroll', 'keydown'];
+        const handlers = scrollEvents.map(eventType => {
+            const handler = (e) => {
+                if (eventType === 'keydown') {
+                    // Prevent arrow keys, space, page up/down
+                    if (['ArrowUp', 'ArrowDown', 'Space', 'PageUp', 'PageDown'].includes(e.key)) {
+                        if (body.classList.contains('intro-active')) {
+                            e.preventDefault();
+                            return false;
+                        }
+                    }
+                } else {
+                    preventScroll(e);
+                }
+            };
+            window.addEventListener(eventType, handler, { passive: false, capture: true });
+            return { eventType, handler };
+        });
+
+        return () => {
+            // Cleanup on unmount
+            handlers.forEach(({ eventType, handler }) => {
+                window.removeEventListener(eventType, handler, { capture: true });
+            });
+        };
+    }, []); // Run once on mount
+
+    // Handle scroll restoration when intro ends
+    useEffect(() => {
+        const body = document.body;
+        const html = document.documentElement;
+        
+        if (!showIntro) {
+            // Restore scroll when intro ends
+            const scrollY = parseInt(body.style.top || '0') * -1;
+            body.classList.remove('intro-active');
+            html.classList.remove('intro-active');
+            body.classList.add('intro-complete');
+            html.classList.add('intro-complete');
+            body.style.position = '';
+            body.style.top = '';
+            body.style.width = '';
+            window.scrollTo(0, scrollY || 0);
+        }
+    }, [showIntro]);
+
     // Intro Slides Logic
     useEffect(() => {
         if (!showIntro) return;
@@ -395,7 +467,7 @@ const TryPage = () => {
     }, []);
 
     return (
-        <div className="bg-black text-white font-sans antialiased overflow-x-hidden min-h-screen relative">
+        <div className={`bg-black text-white font-sans antialiased overflow-x-hidden min-h-screen relative ${showIntro ? 'overflow-hidden h-screen' : ''}`}>
             <canvas ref={canvasRef} id="three-canvas" />
 
             {/* Intro Container */}
@@ -585,7 +657,7 @@ const TryPage = () => {
                             <div className="description-viewport max-w-2xl mr-auto mb-8">
                                 {[
                                     "SourceSmart AI is a data-driven procurement platform that streamlines supplier discovery, RFQ management, and more—helping you reduce costs and optimize your supply chain with AI..",
-                                    "Transform your procurement process with AI-driven insights. Automate repetitive tasks, identify risks early, and negotiate better deals with real-time market data at your fingertips.",
+                                    "Transform your procurement process with intelligent automation. Automate repetitive tasks, identify risks early, and negotiate better deals with real-time market data at your fingertips.",
                                     "Connect with top-tier suppliers globally. Our intelligent matching algorithms ensure you find the right partners for your specific needs, reducing sourcing time by up to 70%.",
                                     "Gain complete visibility into your supply chain. Track performance, monitor compliance, and predict disruptions before they impact your business with our advanced analytics dashboard.",
                                     "Empower your team with smart tools. From automated RFQs to contract management, SourceSmart AI handles the heavy lifting so you can focus on strategic decision-making."

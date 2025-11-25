@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence, useSpring, useTransform } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
@@ -14,10 +16,10 @@ const Hero = () => {
     const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true });
 
     const heroStatements = useMemo(() => [
-        'Transform supply chain operations with real-time AI-Powered Procurement Intelligence and automated procurement workflows',
-        'Put AI copilots inside every sourcing workflow to benchmark pricing, surface risks, and draft RFQs in seconds.',
-        'See commodity shifts before they spike and auto-route mitigation playbooks across finance, sourcing, and operations.',
-        'Give procurement teams a command center that negotiates, alerts, and executes in real time.'
+        'Automate 80% of procurement workflows: Intelligent classification, automated RFQ generation, real-time pricing benchmarks, and smart approval routing—reducing sourcing time by 70%',
+        'Cut procurement costs by 15-30%: Real-time market intelligence, automated supplier discovery, and intelligent negotiation insights deliver measurable ROI',
+        'Eliminate manual data entry: Machine learning auto-categorizes invoices, extracts contract terms, and syncs with ERP systems—saving 20+ hours per week',
+        'Predict supply chain risks before they impact: Automated monitoring of 500K+ suppliers, commodity markets, and geopolitical events—alerting teams to disruptions 30 days early'
     ], []);
 
     useEffect(() => {
@@ -228,9 +230,9 @@ const Hero = () => {
                                     className="hero-stats"
                                     variants={heroBodyVariants}
                                 >
-                                    <StatsCounter target={500000} label="Global Suppliers" suffix="K+" />
-                                    <StatsCounter target={2.5} label="$B+ Procurement Volume" suffix="B+" />
-                                    <StatsCounter target={98} label="% Client Satisfaction" suffix="%" />
+                                    <StatsCounter target={500000} label="Suppliers Analyzed" suffix="K+" />
+                                    <StatsCounter target={15} label="% Average Cost Reduction" suffix="%" />
+                                    <StatsCounter target={70} label="% Time Savings" suffix="%" />
                                 </motion.div>
                             </motion.div>
                         )}
